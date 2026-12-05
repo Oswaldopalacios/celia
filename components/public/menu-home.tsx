@@ -5,7 +5,6 @@ import {
   CaretLeft,
   CaretRight,
   HandSwipeRight,
-  MagnifyingGlass,
   Star,
 } from "@phosphor-icons/react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -47,15 +46,6 @@ function categoryKind(category?: ProductCategory | null): ProductType {
   return category?.kind === "bebidas" ? "bebidas" : "comida";
 }
 
-function matchesSearch(product: Product, term: string) {
-  if (!term) return true;
-  return (
-    product.name.toLowerCase().includes(term) ||
-    (product.description ?? "").toLowerCase().includes(term) ||
-    (product.category?.title ?? "").toLowerCase().includes(term)
-  );
-}
-
 function readStoredTab(): ProductType {
   try {
     return window.sessionStorage.getItem(MENU_TAB_STORAGE_KEY) === "bebidas"
@@ -86,7 +76,6 @@ const subscribeNoop = () => () => {};
 export function MenuHome() {
   const productsQuery = useProducts();
   const categoriesQuery = useCategories();
-  const [search, setSearch] = useState("");
   /** null = el visitante aún no elige; se usa el tab guardado en esta sesión. */
   const [chosenTab, setTab] = useState<ProductType | null>(null);
   const storedTab = useSyncExternalStore(
@@ -103,14 +92,22 @@ export function MenuHome() {
   /** Mientras dura el scroll por clic en una categoría, no recalcular la activa. */
   const spyLockUntil = useRef(0);
 
-  const products = useMemo(() => productsQuery.data ?? [], [productsQuery.data]);
+  // Dentro de cada categoría, en el orden en que se dieron de alta (como la carta).
+  const products = useMemo(
+    () =>
+      [...(productsQuery.data ?? [])].sort(
+        (a, b) =>
+          (a.createdAt ?? "").localeCompare(b.createdAt ?? "") ||
+          a._id.localeCompare(b._id),
+      ),
+    [productsQuery.data],
+  );
   // La API ya las entrega en el orden definido en el panel.
   const categories = useMemo(
     () => categoriesQuery.data ?? [],
     [categoriesQuery.data],
   );
   const loading = productsQuery.isLoading || categoriesQuery.isLoading;
-  const term = search.trim().toLowerCase();
 
   const sectionsByKind = useMemo(() => {
     const build = (kind: ProductType) =>
@@ -119,30 +116,23 @@ export function MenuHome() {
         .map((category) => ({
           category,
           products: products.filter(
-            (product) =>
-              product.category?._id === category._id &&
-              matchesSearch(product, term),
+            (product) => product.category?._id === category._id,
           ),
         }))
         .filter((section) => section.products.length > 0);
     return { comida: build("comida"), bebidas: build("bebidas") };
-  }, [categories, products, term]);
+  }, [categories, products]);
 
   const hasDrinks = useMemo(
     () => categories.some((category) => categoryKind(category) === "bebidas"),
     [categories],
   );
   const activeTab: ProductType = hasDrinks ? tab : "comida";
-  const otherTab: ProductType = activeTab === "comida" ? "bebidas" : "comida";
   const sections = sectionsByKind[activeTab];
-  const otherMatches = term
-    ? sectionsByKind[otherTab].reduce((total, s) => total + s.products.length, 0)
-    : 0;
-
-  const featured = useMemo(() => {
-    if (term) return [];
-    return products.filter((product) => product.isFeatured);
-  }, [products, term]);
+  const featured = useMemo(
+    () => products.filter((product) => product.isFeatured),
+    [products],
+  );
 
   // Scroll-spy: la categoría activa es la última cuya sección ya pasó bajo la barra fija.
   useEffect(() => {
@@ -236,25 +226,6 @@ export function MenuHome() {
           </div>
         </motion.div>
 
-        <motion.div
-          className="relative z-10 -mt-5 px-5 lg:-mt-8 lg:mx-auto lg:max-w-2xl lg:px-8"
-          variants={fadeUp}
-          initial="hidden"
-          animate="visible"
-          transition={{ delay: 0.12 }}
-        >
-          <label className="flex h-12 items-center gap-3 rounded-full bg-white px-4 shadow-[0_8px_24px_rgba(58,34,24,0.08)] ring-1 ring-[#3A2218]/6 lg:h-14 lg:px-5">
-            <MagnifyingGlass size={18} className="text-[#B09A89]" />
-            <input
-              type="search"
-              value={search}
-              onChange={(event) => setSearch(event.target.value)}
-              placeholder="Buscar platillos..."
-              className="w-full bg-transparent text-[14px] text-[#3A2218] outline-none placeholder:text-[#B09A89] lg:text-[15px] [&::-webkit-search-cancel-button]:hidden"
-              aria-label="Buscar platillos"
-            />
-          </label>
-        </motion.div>
       </header>
 
       {!loading && featured.length > 0 ? (
@@ -311,27 +282,11 @@ export function MenuHome() {
           >
             <section className="mt-6 px-5 pb-4 lg:mx-auto lg:mt-10 lg:max-w-6xl lg:px-8 lg:pb-8">
               {sections.length === 0 ? (
-                <div className="py-16 text-center text-sm text-[#7A6254]">
-                  <p>
-                    {term
-                      ? `No encontramos ${activeTab === "bebidas" ? "bebidas" : "platillos"} con esa búsqueda.`
-                      : activeTab === "bebidas"
-                        ? "Todavía no hay bebidas en el menú."
-                        : "Todavía no hay platillos en el menú."}
-                  </p>
-                  {otherMatches > 0 ? (
-                    <button
-                      type="button"
-                      onClick={() => changeTab(otherTab)}
-                      className="mt-3 inline-flex items-center gap-1 rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[#C62A1E] shadow-[0_6px_16px_rgba(58,34,24,0.08)] ring-1 ring-[#3A2218]/8"
-                    >
-                      Ver {otherMatches}{" "}
-                      {otherMatches === 1 ? "resultado" : "resultados"} en{" "}
-                      {otherTab === "bebidas" ? "Bebidas" : "Comida"}
-                      <CaretRight size={12} weight="bold" />
-                    </button>
-                  ) : null}
-                </div>
+                <p className="py-16 text-center text-sm text-[#7A6254]">
+                  {activeTab === "bebidas"
+                    ? "Todavía no hay bebidas en el menú."
+                    : "Todavía no hay platillos en el menú."}
+                </p>
               ) : (
                 <motion.div
                   className="space-y-8 lg:space-y-12"
