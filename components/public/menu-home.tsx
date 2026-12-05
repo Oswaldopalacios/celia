@@ -18,13 +18,12 @@ import {
   useSyncExternalStore,
 } from "react";
 import { CategoryGlyph } from "@/components/public/category-glyph";
-import { PublicMenuButton } from "@/components/public/menu-button";
+import { MenuHeader } from "@/components/public/menu-header";
 import { AddToOrderButton } from "@/components/public/order/order-stepper";
 import { PortionPrices } from "@/components/public/order/portion-picker";
 import { PublicFrame } from "@/components/public/public-frame";
 import {
   fadeUp,
-  softScale,
   staggerFast,
   staggerSoft,
 } from "@/components/public/public-motion";
@@ -209,24 +208,7 @@ export function MenuHome() {
 
   return (
     <PublicFrame>
-      <header className="relative">
-        <h1 className="sr-only">
-          Doña Celia Restaurante: menú de comida típica mexicana desde 1989
-        </h1>
-        <motion.div
-          className="relative h-[236px] overflow-hidden bg-[#EAD7BD] lg:h-[min(52vw,620px)]"
-          variants={softScale}
-          initial="hidden"
-          animate="visible"
-        >
-          <HeaderPhoto />
-          <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#FAF3E6]" />
-          <div className="absolute right-3 top-4 z-10 lg:hidden">
-            <PublicMenuButton light={false} />
-          </div>
-        </motion.div>
-
-      </header>
+      <MenuHeader />
 
       {!loading && featured.length > 0 ? (
         <motion.section
@@ -325,7 +307,7 @@ function MenuTypeTabs({
   ];
 
   return (
-    <div className="relative z-10 mt-7 px-5 lg:mx-auto lg:mt-12 lg:max-w-md lg:px-8">
+    <div className="relative z-10 mt-8 px-5 lg:mx-auto lg:mt-12 lg:max-w-md lg:px-8">
       <div
         role="tablist"
         aria-label="Tipo de menú"
@@ -716,21 +698,6 @@ function SectionHeading({ title, href }: { title: string; href?: string }) {
         </Link>
       ) : null}
     </div>
-  );
-}
-
-function HeaderPhoto() {
-  const [failed, setFailed] = useState(false);
-  if (failed) return null;
-
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/landing/HeaderV3.webp"
-      alt="Fachada del restaurante Doña Celia"
-      onError={() => setFailed(true)}
-      className="absolute inset-0 size-full object-cover object-center lg:object-[center_28%]"
-    />
   );
 }
 
