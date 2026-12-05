@@ -28,19 +28,19 @@ export function MenuHeader() {
       </h1>
 
       <motion.div
-        className="relative h-[330px] overflow-hidden bg-[#EAD7BD] lg:h-[min(50vw,640px)]"
+        className="relative h-[250px] overflow-hidden bg-[#EAD7BD] lg:h-[min(36vw,500px)]"
         variants={softScale}
         initial="hidden"
         animate="visible"
       >
         <HeaderPhoto />
         {/* Sombra arriba para el papel picado y el botón; fundido a crema abajo. */}
-        <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#2B170E]/35 to-transparent lg:h-40 lg:from-[#2B170E]/25" />
-        <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-b from-transparent to-[#FAF3E6]/90 lg:h-48" />
+        <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#2B170E]/35 to-transparent lg:h-32 lg:from-[#2B170E]/25" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#FAF3E6]/90 lg:h-28" />
 
         <PapelPicadoBanner className="absolute inset-x-0 top-0 text-white/60 lg:hidden" />
 
-        <div className="absolute right-3 top-10 z-10 rounded-full bg-white/90 shadow-[0_6px_18px_rgba(43,23,14,0.25)] backdrop-blur-sm lg:hidden">
+        <div className="absolute right-3 top-9 z-10 rounded-full bg-white/90 shadow-[0_6px_18px_rgba(43,23,14,0.25)] backdrop-blur-sm lg:hidden">
           <PublicMenuButton light={false} />
         </div>
 
@@ -48,66 +48,61 @@ export function MenuHeader() {
       </motion.div>
 
       <motion.div
-        className="relative z-10 -mt-7 px-4 lg:-mt-14 lg:px-8"
+        className="relative z-10 -mt-6 px-4 lg:-mt-9 lg:px-8"
         variants={fadeUp}
         initial="hidden"
         animate="visible"
         transition={{ delay: 0.15 }}
       >
-        <div className="relative overflow-hidden rounded-[28px] bg-white px-5 pb-5 pt-5 shadow-[0_18px_40px_-12px_rgba(58,34,24,0.28)] ring-1 ring-[#3A2218]/6 lg:mx-auto lg:grid lg:max-w-5xl lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10 lg:px-9 lg:py-7">
+        <div className="relative flex items-center gap-3 overflow-hidden rounded-[22px] bg-white px-4 pb-3 pt-3.5 shadow-[0_14px_32px_-14px_rgba(58,34,24,0.3)] ring-1 ring-[#3A2218]/6 lg:mx-auto lg:max-w-4xl lg:gap-6 lg:px-7 lg:pb-4 lg:pt-5">
           {/* Franja tricolor arriba, como el borde de la carta impresa. */}
-          <div aria-hidden className="absolute inset-x-0 top-0 flex h-1.5">
+          <div aria-hidden className="absolute inset-x-0 top-0 flex h-1">
             <span className="flex-1 bg-[#2F6B3A]" />
             <span className="flex-1 bg-[#E9A83B]" />
             <span className="flex-1 bg-[#C62A1E]" />
           </div>
 
-          <div className="text-center lg:text-left">
-            <p className="flex items-center justify-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.2em] text-[#C62A1E] lg:justify-start lg:text-[12px]">
-              <SectionMark className="h-2.5 w-6" />
+          <div className="min-w-0 flex-1">
+            <p className="flex items-center gap-1.5 text-[10px] font-extrabold uppercase tracking-[0.18em] text-[#C62A1E] lg:text-[11px]">
+              <SectionMark className="h-2 w-5" />
               Desde 1989
-              <SectionMark className="h-2.5 w-6 lg:hidden" />
             </p>
-            <p className="mt-1.5 font-[family-name:var(--font-display)] text-[26px] font-semibold leading-[1.1] text-[#3A2218] lg:text-[34px]">
+            <p className="mt-0.5 font-[family-name:var(--font-display)] text-[17px] font-semibold leading-tight text-[#3A2218] lg:text-[24px]">
               Comida tradicional mexicana
             </p>
-            <p className="mt-1 font-[family-name:var(--font-script)] text-[17px] leading-tight text-[#2F6B3A] lg:text-[21px]">
-              Con el sazón de Doña Celia
-            </p>
-          </div>
-
-          <div className="mt-4 border-t border-dashed border-[#3A2218]/12 pt-4 lg:mt-0 lg:min-w-[300px] lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
             {hours ? (
-              <p className="flex items-center justify-center gap-2 text-[13px] text-[#7A6254] lg:justify-start lg:text-[14px]">
-                <Clock size={16} weight="duotone" className="shrink-0 text-[#E9A83B]" />
-                <span>
+              <p className="mt-0.5 flex items-center gap-1.5 text-[12px] leading-tight text-[#7A6254] lg:mt-1 lg:text-[13.5px]">
+                <Clock size={14} weight="duotone" className="shrink-0 text-[#E9A83B]" />
+                <span className="truncate">
                   <span className="font-bold text-[#3A2218]">{hours.label}</span>
                   {hours.label ? " · " : ""}
                   {hours.value}
                 </span>
               </p>
             ) : null}
+          </div>
 
-            <div className={`grid gap-2 ${hours ? "mt-3" : ""} ${whatsapp ? "grid-cols-2" : "grid-cols-1"}`}>
-              <Link
-                href="/ubicacion/como-llegar"
-                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#3A2218] text-[13px] font-bold text-white transition hover:bg-[#2B170E] active:scale-[0.98]"
+          <div className="flex shrink-0 items-center gap-2">
+            <Link
+              href="/ubicacion/como-llegar"
+              aria-label="Cómo llegar"
+              className="inline-flex size-10 items-center justify-center gap-1.5 rounded-full bg-[#3A2218] text-[13px] font-bold text-white transition hover:bg-[#2B170E] active:scale-[0.96] lg:h-11 lg:w-auto lg:px-5"
+            >
+              <MapPin size={18} weight="fill" />
+              <span className="hidden lg:inline">Cómo llegar</span>
+            </Link>
+            {whatsapp ? (
+              <a
+                href={whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="WhatsApp"
+                className="inline-flex size-10 items-center justify-center gap-1.5 rounded-full bg-[#25D366]/12 text-[13px] font-bold text-[#1E8E4A] ring-1 ring-[#25D366]/30 transition hover:bg-[#25D366]/20 active:scale-[0.96] lg:h-11 lg:w-auto lg:px-5"
               >
-                <MapPin size={17} weight="fill" />
-                Cómo llegar
-              </Link>
-              {whatsapp ? (
-                <a
-                  href={whatsapp}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex h-11 items-center justify-center gap-1.5 rounded-full bg-[#25D366]/12 text-[13px] font-bold text-[#1E8E4A] ring-1 ring-[#25D366]/30 transition hover:bg-[#25D366]/20 active:scale-[0.98]"
-                >
-                  <WhatsappLogo size={18} weight="fill" />
-                  WhatsApp
-                </a>
-              ) : null}
-            </div>
+                <WhatsappLogo size={19} weight="fill" />
+                <span className="hidden lg:inline">WhatsApp</span>
+              </a>
+            ) : null}
           </div>
         </div>
       </motion.div>

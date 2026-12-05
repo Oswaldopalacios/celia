@@ -307,7 +307,7 @@ function MenuTypeTabs({
   ];
 
   return (
-    <div className="relative z-10 mt-8 px-5 lg:mx-auto lg:mt-12 lg:max-w-md lg:px-8">
+    <div className="relative z-10 mt-5 px-5 lg:mx-auto lg:mt-8 lg:max-w-md lg:px-8">
       <div
         role="tablist"
         aria-label="Tipo de menú"
