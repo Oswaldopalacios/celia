@@ -29,6 +29,7 @@ import {
 } from "@/components/public/public-motion";
 import { ProductImage } from "@/components/ui/product-image";
 import { SectionMark } from "@/components/public/celia-marks";
+import { SnowCap } from "@/components/public/seasonal/decorations";
 import { useCategories, useProducts } from "@/hooks/use-products";
 import { resolveCategoryIcon } from "@/lib/category-icons";
 import type { Product, ProductCategory, ProductType } from "@/lib/types";
@@ -311,7 +312,7 @@ function MenuTypeTabs({
       <div
         role="tablist"
         aria-label="Tipo de menú"
-        className="grid grid-cols-2 rounded-full bg-white p-1 shadow-[0_8px_24px_rgba(58,34,24,0.08)] ring-1 ring-[#3A2218]/6"
+        className="relative grid grid-cols-2 rounded-full bg-white p-1 shadow-[0_8px_24px_rgba(58,34,24,0.08)] ring-1 ring-[#3A2218]/6"
       >
         {tabs.map((tab) => {
           const active = value === tab.id;
@@ -342,6 +343,7 @@ function MenuTypeTabs({
             </button>
           );
         })}
+        <SnowCap className="left-5 right-5" />
       </div>
     </div>
   );
@@ -613,6 +615,8 @@ function FeaturedCarousel({ products }: { products: Product[] }) {
         }
       }}
     >
+      {/* Fuera del recorte de la tarjeta. */}
+      <SnowCap wide="desktop" className="left-3 right-3" />
       <div className="relative overflow-hidden rounded-[22px]">
         <AnimatePresence initial={false} custom={direction} mode="popLayout">
           <motion.div

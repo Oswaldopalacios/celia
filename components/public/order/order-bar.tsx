@@ -13,6 +13,7 @@ import {
 import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { QuantityStepper } from "@/components/public/order/order-stepper";
+import { SnowCap } from "@/components/public/seasonal/decorations";
 import { ProductImage } from "@/components/ui/product-image";
 import { useOrder } from "@/hooks/use-order";
 import { useProducts } from "@/hooks/use-products";
@@ -38,8 +39,9 @@ export function OrderBar() {
             <button
               type="button"
               onClick={() => setOpen(true)}
-              className="flex w-full items-center gap-3 rounded-full bg-[#C62A1E] py-2 pl-2 pr-5 text-white shadow-[0_14px_32px_rgba(198,42,30,0.38)] transition hover:bg-[#A5221A] lg:min-w-[320px]"
+              className="relative flex w-full items-center gap-3 rounded-full bg-[#C62A1E] py-2 pl-2 pr-5 text-white shadow-[0_14px_32px_rgba(198,42,30,0.38)] transition hover:bg-[#A5221A] lg:min-w-[320px]"
             >
+              <SnowCap className="left-7 right-7" />
               <motion.span
                 key={order.count}
                 initial={{ scale: 1.35 }}

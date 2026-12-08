@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { publicNavLinks } from "@/components/public/nav-items";
 import { PapelPicadoEdge } from "@/components/public/celia-marks";
+import { NavSnowAndLights } from "@/components/public/seasonal/nav-lights";
 
 const icons = {
   "/": ForkKnife,
@@ -17,7 +18,11 @@ export function PublicBottomNav() {
 
   return (
     <nav className="pointer-events-none fixed inset-x-0 bottom-0 z-40 mx-auto w-full max-w-[430px] lg:hidden">
-      <PapelPicadoEdge color="#2B170E" />
+      {/* z-10: las luces y la nieve cuelgan un poco sobre la barra. */}
+      <div className="relative z-10">
+        <PapelPicadoEdge color="#2B170E" />
+        <NavSnowAndLights />
+      </div>
       <div className="pointer-events-auto bg-[#2B170E] px-2 pb-[calc(0.55rem+env(safe-area-inset-bottom))] pt-1.5">
         <ul className="grid grid-cols-3">
           {publicNavLinks.map((item) => {

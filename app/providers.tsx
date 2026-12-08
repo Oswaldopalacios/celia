@@ -3,6 +3,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { HidePublicScrollbar } from "@/components/hide-public-scrollbar";
+import { SeasonalEffects } from "@/components/public/seasonal/seasonal-effects";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(
@@ -21,6 +22,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <HidePublicScrollbar />
+      <SeasonalEffects />
       {children}
     </QueryClientProvider>
   );

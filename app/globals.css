@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./navidad.css";
 
 :root {
   --background: #FAF3E6;

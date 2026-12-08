@@ -10,6 +10,7 @@ import {
   SectionMark,
 } from "@/components/public/celia-marks";
 import { PublicMenuButton } from "@/components/public/menu-button";
+import { HeroChristmasDecor } from "@/components/public/seasonal/decorations";
 import { fadeUp, softScale } from "@/components/public/public-motion";
 import { useContactSettings } from "@/hooks/use-contact";
 import { whatsappUrl } from "@/lib/location";
@@ -34,6 +35,7 @@ export function MenuHeader() {
         animate="visible"
       >
         <HeaderPhoto />
+        <HeroChristmasDecor />
         {/* Sombra arriba para el papel picado y el botón; fundido a crema abajo. */}
         <div className="absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#2B170E]/35 to-transparent lg:h-32 lg:from-[#2B170E]/25" />
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-b from-transparent to-[#FAF3E6]/90 lg:h-28" />

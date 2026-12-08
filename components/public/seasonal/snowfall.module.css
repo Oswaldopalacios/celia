@@ -1,0 +1,41 @@
+/*
+ * Nevada ligera. El movimiento de cada copo lo arranca snowfall.tsx con Web
+ * Animations (una sola pista de transform: caída + vaivén + giro), que corre
+ * en el compositor sin trabajo por cuadro en el hilo principal. Este CSS solo
+ * se descarga junto con el componente, es decir, en temporada.
+ */
+
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: 35;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+  animation: appear 1.6s ease-out backwards;
+}
+
+.flake {
+  position: absolute;
+  top: 0;
+  /* Arriba y fuera de la vista hasta que arranca su animación. */
+  transform: translate3d(0, -10vh, 0);
+  border-radius: 50%;
+  /* Bolita con sombra azul hielo: sobre la foto y la barra se ve blanca, y
+     sobre el crema y las tarjetas blancas no desaparece. */
+  background: radial-gradient(circle at 32% 28%, #fff 0 20%, #c4d8ef 60%, #86a8d4 100%);
+  box-shadow: 0 1px 1.5px rgb(43 23 14 / 0.3);
+  will-change: transform;
+}
+
+.crystal {
+  border-radius: 0;
+  background: url("/seasonal/snowflake.svg") center / contain no-repeat;
+  box-shadow: none;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}

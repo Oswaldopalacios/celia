@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { LogoSantaHat } from "@/components/public/seasonal/decorations";
 
 type PublicLogoProps = {
   compact?: boolean;
@@ -21,18 +22,21 @@ export function PublicLogo({
       {failed ? (
         <BrandFallback compact={compact} onPhoto={onPhoto} />
       ) : (
-        // Native img so a missing logo falls back instead of breaking next/image.
-        // eslint-disable-next-line @next/next/no-img-element
-        <img
-          src="/logoV2.png"
-          alt="Doña Celia Restaurante, las manos del buen sabor, desde 1989"
-          width={615}
-          height={815}
-          onError={() => setFailed(true)}
-          className={`mx-auto w-auto object-contain drop-shadow-[0_6px_16px_rgba(31,15,8,0.28)] ${
-            compact ? "h-14 lg:h-16" : "h-[4.75rem]"
-          }`}
-        />
+        <span className="relative mx-auto block w-fit">
+          {/* Native img so a missing logo falls back instead of breaking next/image. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logoV2.png"
+            alt="Doña Celia Restaurante, las manos del buen sabor, desde 1989"
+            width={615}
+            height={815}
+            onError={() => setFailed(true)}
+            className={`w-auto object-contain drop-shadow-[0_6px_16px_rgba(31,15,8,0.28)] ${
+              compact ? "h-14 lg:h-16" : "h-[4.75rem]"
+            }`}
+          />
+          <LogoSantaHat />
+        </span>
       )}
     </Link>
   );

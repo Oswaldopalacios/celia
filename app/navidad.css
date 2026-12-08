@@ -1,0 +1,245 @@
+/*
+ * Temporada navideña. lib/season.ts pone <html data-season="navidad"> en
+ * diciembre, antes del primer pintado. Fuera de temporada nada de esto aplica:
+ * las decoraciones quedan ocultas y sus imágenes no se piden (cada url() vive
+ * dentro de una regla de temporada).
+ *
+ * El display de estas clases lo controla este archivo: no les pongas
+ * utilidades de display (flex, block…) en el JSX.
+ */
+
+/* ---------- Mostrar / ocultar ---------- */
+
+.navidad-only,
+.navidad-snowcap,
+.navidad-hat,
+.navidad-nochebuena,
+.navidad-hero-decor {
+  display: none;
+}
+
+/* block, como el <svg> de SectionMark que reemplaza la nochebuena (preflight de Tailwind). */
+[data-season="navidad"] .navidad-only,
+[data-season="navidad"] .navidad-snowcap,
+[data-season="navidad"] .navidad-hat,
+[data-season="navidad"] .navidad-nochebuena,
+[data-season="navidad"] .navidad-hero-decor {
+  display: block;
+}
+
+[data-season="navidad"] .navidad-hide {
+  display: none;
+}
+
+/* ---------- Nieve acumulada sobre cápsulas, botones y tarjetas ---------- */
+
+.navidad-snowcap {
+  position: absolute;
+  /* snow-cap.svg mide 30px de alto con el borde del elemento a 18px. */
+  top: -18px;
+  height: 30px;
+  z-index: 10;
+  pointer-events: none;
+  /* Silueta visible también sobre fondos claros. */
+  filter: drop-shadow(0 1px 1px rgb(43 23 14 / 0.18));
+}
+
+[data-season="navidad"] .navidad-snowcap {
+  background: url("/seasonal/snow-cap.svg") center / 100% 100% no-repeat;
+}
+
+[data-season="navidad"] .navidad-snowcap--wide {
+  background-image: url("/seasonal/snow-cap-wide.svg");
+}
+
+@media (width >= 64rem) {
+  [data-season="navidad"] .navidad-snowcap--wide-lg {
+    background-image: url("/seasonal/snow-cap-wide.svg");
+  }
+}
+
+/* ---------- Gorro de Santa sobre la "a" de "Doña Celia" ---------- */
+
+/*
+ * left/top marcan dónde se apoya el ala (en % del logo o de la foto) y el
+ * gorro gira sobre ese punto: en santa-hat.svg (viewBox -70 -212 190 142) el
+ * centro de la parte baja del ala está en (0, -90), es decir, en 36.84% 85.9%.
+ */
+.navidad-hat {
+  position: absolute;
+  aspect-ratio: 190 / 142;
+  translate: -36.84% -85.9%;
+  transform-origin: 36.84% 85.9%;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgb(43 23 14 / 0.28));
+}
+
+[data-season="navidad"] .navidad-hat {
+  background: url("/seasonal/santa-hat.svg") center / 100% 100% no-repeat;
+}
+
+/*
+ * Sobre /logoV2.png (1086×1448). El logo se usa chico (44–76px de alto), así
+ * que el gorro es más grande que la letra para que se distinga.
+ */
+.navidad-hat--logo {
+  left: 91%;
+  top: 14%;
+  width: 30%;
+  rotate: 34deg;
+}
+
+/*
+ * Sobre el logo impreso en /landing/HeaderV3.webp (2078×757). Solo móvil: en
+ * escritorio esa parte del letrero queda detrás de la barra de navegación, que
+ * ya lleva el logo con gorro.
+ */
+.navidad-hat--hero {
+  left: 59.58%;
+  top: 18.49%;
+  width: 5.05%;
+  rotate: 30deg;
+}
+
+@media (width >= 64rem) {
+  [data-season="navidad"] .navidad-hat--hero {
+    display: none;
+  }
+}
+
+/* ---------- Portada: cuadro con la misma geometría que la foto ---------- */
+
+/*
+ * La foto es object-cover dentro de la portada; este cuadro (2078:757, mismo
+ * encuadre y object-position) ubica el gorro y el saludo en coordenadas de la
+ * imagen original, en cualquier ancho.
+ */
+.navidad-hero-decor {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.navidad-hero-photo {
+  --w: max(100cqw, 274.505cqh);
+  --h: max(100cqh, 36.4293cqw);
+  position: absolute;
+  width: var(--w);
+  height: var(--h);
+  left: calc((100cqw - var(--w)) / 2);
+  /* object-[center_30%] en móvil y object-[center_28%] desde lg, como HeaderPhoto. */
+  top: calc((100cqh - var(--h)) * 0.3);
+}
+
+@media (width >= 64rem) {
+  .navidad-hero-photo {
+    top: calc((100cqh - var(--h)) * 0.28);
+  }
+}
+
+/* Saludo en el cielo, a la izquierda del letrero: dos renglones en móvil. */
+.navidad-greeting {
+  font-family: var(--font-script), cursive;
+  fill: #c62a1e;
+  stroke: #fff;
+  stroke-width: 12px;
+  stroke-linejoin: round;
+  paint-order: stroke;
+}
+
+.navidad-greeting--compact {
+  font-size: 52px;
+}
+
+.navidad-greeting--wide {
+  display: none;
+  font-size: 58px;
+}
+
+@media (width >= 64rem) {
+  .navidad-greeting--compact {
+    display: none;
+  }
+
+  .navidad-greeting--wide {
+    display: inline;
+  }
+}
+
+/* ---------- Nochebuena en lugar del adorno junto a los títulos ---------- */
+
+.navidad-nochebuena {
+  /* Un span vacío sí se encoge en filas flex; el svg del adorno no. */
+  flex-shrink: 0;
+}
+
+[data-season="navidad"] .navidad-nochebuena {
+  background: url("/seasonal/nochebuena.svg") center / contain no-repeat;
+}
+
+/* ---------- Barra inferior: nieve sobre el festón y serie de luces ---------- */
+
+/*
+ * El festón de PapelPicadoEdge son bultos de 16px centrados en la barra
+ * (background-position: bottom). snow-scallop.svg es un mosaico de 3 bultos,
+ * también centrado, que cae justo encima; empieza 5px arriba del festón.
+ */
+.navidad-snow-scallop {
+  position: absolute;
+  inset-inline: 0;
+  top: -5px;
+  height: 16px;
+  filter: drop-shadow(0 1px 1px rgb(43 23 14 / 0.2));
+}
+
+[data-season="navidad"] .navidad-snow-scallop {
+  background: url("/seasonal/snow-scallop.svg") center top / 48px 16px repeat-x;
+}
+
+.navidad-lights {
+  position: absolute;
+  inset: 0;
+  /* En pantallas angostas los focos de las orillas no deben ensanchar la página. */
+  overflow-x: clip;
+}
+
+/* Cuelga de un valle del festón: left = 50% ± (24 + 48·n)px, desde nav-lights.tsx. */
+.navidad-bulb {
+  position: absolute;
+  top: 7px;
+  width: 6px;
+  height: 9px;
+  translate: -50% 0;
+  border-radius: 50% 50% 50% 50% / 42% 42% 58% 58%;
+  background:
+    radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.9) 0 16%, transparent 42%),
+    var(--bulb);
+}
+
+/* Casquillo */
+.navidad-bulb::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -2.5px;
+  width: 3.5px;
+  height: 3.5px;
+  translate: -50% 0;
+  border-radius: 1px;
+  background: #24502c;
+}
+
+/* Brillo. El parpadeo (solo opacidad, en el compositor) lo arranca
+   nav-lights.tsx; sin él, p. ej. con "reducir movimiento", queda a media luz. */
+.navidad-glow {
+  position: absolute;
+  left: 50%;
+  top: 55%;
+  width: 26px;
+  height: 26px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--bulb) 0, transparent 62%);
+  opacity: 0.5;
+}

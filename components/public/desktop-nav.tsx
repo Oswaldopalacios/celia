@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PublicLogo } from "@/components/public/public-logo";
 import { publicNavLinks } from "@/components/public/nav-items";
+import { SnowCap } from "@/components/public/seasonal/decorations";
 
 const icons = {
   "/": ForkKnife,
@@ -17,7 +18,9 @@ export function PublicDesktopNav() {
 
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-40 hidden bg-transparent px-6 pt-5 lg:block">
-      <div className="pointer-events-auto mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-full border border-[#3A2218]/8 bg-white/92 py-1.5 pl-3 pr-1.5 shadow-[0_10px_32px_rgba(58,34,24,0.1)] backdrop-blur-md">
+      <div className="pointer-events-auto relative mx-auto flex max-w-6xl items-center justify-between gap-6 rounded-full border border-[#3A2218]/8 bg-white/92 py-1.5 pl-3 pr-1.5 shadow-[0_10px_32px_rgba(58,34,24,0.1)] backdrop-blur-md">
+        {/* Empieza después del logo para no chocar con el gorro. */}
+        <SnowCap wide="always" className="left-16 right-9" />
         <div className="flex shrink-0 items-center gap-2.5">
           <PublicLogo compact className="[&_img]:!h-10 [&_img]:lg:!h-11" />
           <Link href="/" className="leading-none" tabIndex={-1} aria-hidden>

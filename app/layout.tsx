@@ -14,6 +14,7 @@ import {
   SITE_TAGLINE,
   SITE_URL,
 } from "@/lib/site";
+import { seasonScript } from "@/lib/season";
 import { Providers } from "./providers";
 import "./globals.css";
 
@@ -102,7 +103,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="es"
       className={`${geistSans.variable} ${geistMono.variable} ${fraunces.variable} ${nunitoSans.variable} ${kaushanScript.variable} h-full antialiased`}
+      // El script de temporada agrega data-season antes de hidratar.
+      suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: seasonScript() }} />
+      </head>
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
       </body>

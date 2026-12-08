@@ -4,8 +4,17 @@ import { useId } from "react";
 
 const PAPEL_PICADO_COLORS = ["#C62A1E", "#E9A83B", "#2F6B3A", "#D63A7A"];
 
-/** Small embroidered-style flourish used next to section titles. */
-export function SectionMark({ className }: { className?: string }) {
+/** Small embroidered-style flourish used next to section titles (a nochebuena in December). */
+export function SectionMark({ className = "" }: { className?: string }) {
+  return (
+    <>
+      <EmbroideredMark className={`navidad-hide ${className}`} />
+      <span aria-hidden className={`navidad-nochebuena ${className}`} />
+    </>
+  );
+}
+
+function EmbroideredMark({ className }: { className: string }) {
   return (
     <svg viewBox="0 0 28 12" fill="none" className={className} aria-hidden>
       <circle cx="2.5" cy="6" r="1.4" fill="currentColor" />
